@@ -9,7 +9,7 @@
 </head>
 <body>
 <main>
-  <a class="btn back" href="./#cookbooks">‹ From our cookbooks</a>
+  <a class="btn back" id="back" href="./#cookbooks">‹ All recipes</a>
   <article>
     <h1 id="name"></h1>
     <p class="meta" id="book"></p>
@@ -25,6 +25,7 @@
 <script>
 {
   const $ = id => document.getElementById(id);
+  $("back").href = "./#" + Folder.get("cookbooks");
   const rate = starRow($("stars"), $("note"));
   loadHub("recipes.json").then(h => {
     const show = () => {

@@ -31,10 +31,11 @@
   const $ = id => document.getElementById(id);
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text ?? ""; return e; };
   let hub = { folders: [], recipes: [] };
-  const inFolder = f => hub.recipes.filter(r => !f || r.id.startsWith(f + "/"));
+  const inFolder = f => hub.recipes.filter(r => !f || r.type === f || r.id.startsWith(f + "/")) // a cookbook recipe is in two folders;
 
   function draw() {
     const open = hub.folders.find(f => f.id === location.hash.slice(1));
+    Folder.set(open?.id || ""); // recipe pages go back to this folder
     $("folders").replaceChildren(...[{ id: "", name: "Everything" }, ...hub.folders].map(f => {
       const a = make("a", "folder"), n = inFolder(f.id).length;
       a.href = "#" + f.id;

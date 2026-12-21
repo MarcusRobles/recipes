@@ -1,7 +1,7 @@
 // Draws the visible page from the recipe data in <head>, so each recipe is written once.
 {
   const r = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
-  const id = document.body.dataset.id, folder = id.split("/")[0];
+  const id = document.body.dataset.id, folder = Folder.get(id.split("/")[0]);
   document.body.innerHTML = `<main>
     <a class="btn back" href="../#${folder}">‹ All recipes</a>
     <article><h1></h1><p class="about"></p><p class="meta"></p>

@@ -9,6 +9,11 @@ const Ratings = {
   },
   text(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
 };
+// The folder last open in this tab, so "All recipes" goes back to it.
+const Folder = {
+  get(other) { try { return sessionStorage.getItem("folder") ?? other; } catch { return other; } },
+  set(id) { try { sessionStorage.setItem("folder", id); } catch {} }
+};
 const loadHub = path => fetch(path, { cache: "no-cache" }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
 
 // Fills a row with five star buttons. Call the returned function with a recipe to show its rating.
