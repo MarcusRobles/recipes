@@ -144,7 +144,7 @@
     {"id": "cookbooks/stuffed-red-velvet-cookies", "name": "Stuffed Red Velvet Cookies", "book": "The New Cookie", "type": "cookies", "rating": 0},
     {"id": "cookbooks/sunrise-marshmallow-cookies", "name": "Sunrise Marshmallow Cookies", "book": "The New Cookie", "type": "cookies", "rating": 0},
     {"id": "cookbooks/tahini-blondie-bites-with-caramelized-banana-jam-and-chocolate", "name": "Tahini Blondie Bites with Caramelized Banana Jam and Chocolate", "book": "The New Cookie", "type": "bars", "rating": 0},
-    {"id": "cookbooks/texas-trail-cookies", "name": "Texas Trail Cookies", "book": "The New Cookie", "type": "cookies", "rating": 0},
+    {"id": "cookbooks/texas-trail-cookies", "name": "Texas Trail Cookies", "book": "The New Cookie", "page": true, "time": "About 1 hr 30 min", "type": "cookies", "rating": 0},
     {"id": "cookbooks/thai-tea-crisps", "name": "Thai Tea Crisps", "book": "The New Cookie", "type": "cookies", "rating": 0},
     {"id": "cookbooks/thin-chocolate-mint-cookies", "name": "Thin Chocolate-Mint Cookies", "book": "The New Cookie", "type": "cookies", "rating": 0},
     {"id": "cookbooks/thin-and-crispy-chocolate-chip-cookies", "name": "Thin and Crispy Chocolate Chip Cookies", "book": "The New Cookie", "type": "cookies", "rating": 0},
