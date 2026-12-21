@@ -9,4 +9,4 @@ To add a recipe, copy an existing recipe page into the right folder, change the 
 
 Recipes in `cookbooks` start as names only, with the book they come from. They open in `book.html`, which has the rating and our own photo. Once a cookbook recipe has its own page in `cookbooks/`, add `"page": true` to it in `recipes.json` so the list opens that page.
 
-To add our photo, put it in `photos/` and add `"photo": "photos/name.jpg"` to that recipe in `recipes.json`.
+To add our photo, run `python3 tools/add_photo.py PHOTO "Recipe Name"` and commit the result. It takes JPEG, PNG or iPhone HEIC files, removes the location, and puts the photo on the recipe page and in the list. Do not upload original phone photos to this repo: it is public, and originals can include where they were taken. Use only our own photos, not the ones in the books.

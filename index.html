@@ -55,7 +55,13 @@
       left.append(make("b", "", r.name), make("span", "meta", [r.book || folder?.name, r.time].filter(Boolean).join(" · ")));
       const s = make("span", r.stars ? "score" : "meta", r.stars ? Ratings.text(r.stars) : "Not rated");
       if (r.stars) { s.setAttribute("role", "img"); s.ariaLabel = r.stars + " out of 5 stars"; }
-      a.append(left, s); li.append(a);
+      const row = make("span", "row");
+      if (r.photo) {
+        const img = make("img", "thumb");
+        img.src = r.photo.replace("photos/", "photos/small/"); img.alt = ""; img.loading = "lazy";
+        row.append(img);
+      }
+      row.append(left); a.append(row, s); li.append(a);
       return li;
     }));
     $("empty").textContent = found.length ? "" : q || show !== "all" ? "No recipes match." : "No recipes in this folder yet.";
