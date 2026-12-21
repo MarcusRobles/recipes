@@ -11,7 +11,7 @@
   ],
   "recipes": [
     {"id": "cookies/chocolate-chip-cookies", "name": "Chocolate Chip Cookies", "time": "About 1 hr", "rating": 0},
-    {"id": "christmas/matcha-christmas-tree-cookies", "name": "Matcha Christmas Tree Cookies", "rating": 0},
+    {"id": "christmas/matcha-christmas-tree-cookies", "name": "Matcha Christmas Tree Cookies", "rating": 5},
     {"id": "cookbooks/advieh-snickerdoodles", "name": "Advieh Snickerdoodles", "book": "The New Cookie", "type": "cookies", "page": true, "time": "About 1 hr 20 min", "photo": "photos/cookbooks-advieh-snickerdoodles.jpg", "rating": 0},
     {"id": "cookbooks/almond-biscotti", "name": "Almond Biscotti", "book": "The New Cookie", "type": "cookies", "page": true, "time": "About 2 hr 15 min", "photo": "photos/cookbooks-almond-biscotti.jpg", "stock": "Pexels", "rating": 0},
     {"id": "cookbooks/almond-joy-meringue-kisses", "name": "Almond Joy Meringue Kisses", "book": "The New Cookie", "type": "cookies", "page": true, "time": "About 4 hr 30 min", "rating": 0},
