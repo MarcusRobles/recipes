@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "id": "cookies", "name": "Cookies" },
+    { "id": "dinner", "name": "Dinner" },
+    { "id": "breakfast", "name": "Breakfast" },
+    { "id": "sides", "name": "Sides" },
+    { "id": "desserts", "name": "Desserts" }
+  ],
+  "recipes": [
+    { "id": "cookies/chocolate-chip-cookies", "name": "Chocolate Chip Cookies", "time": "About 1 hr", "rating": 0 }
+  ]
+}

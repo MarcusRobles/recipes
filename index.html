@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Our recipes</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+  <h1>Our recipes</h1>
+  <nav class="folders" id="folders" aria-label="Folders"></nav>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes">
+    <select id="show" aria-label="Show">
+      <option value="all">All recipes</option>
+      <option value="loved">Favorites (4 stars and up)</option>
+      <option value="rated">Made and rated</option>
+      <option value="new">Not rated yet</option>
+    </select>
+  </div>
+  <h2 id="heading"></h2>
+  <ul class="list" id="list"></ul>
+  <p class="note" id="empty" role="status"></p>
+  <p id="share" hidden><button class="btn" id="copy" type="button">Copy my ratings</button> <span class="note" id="copied" role="status">Paste them to Claude to save them for every device.</span></p>
+</main>
+<script src="assets/ratings.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text ?? ""; return e; };
+  let hub = { folders: [], recipes: [] };
+  const inFolder = f => hub.recipes.filter(r => !f || r.id.startsWith(f + "/"));
+
+  function draw() {
+    const open = hub.folders.find(f => f.id === location.hash.slice(1));
+    $("folders").replaceChildren(...[{ id: "", name: "Everything" }, ...hub.folders].map(f => {
+      const a = make("a", "folder"), n = inFolder(f.id).length;
+      a.href = "#" + f.id;
+      if ((open?.id || "") === f.id) a.setAttribute("aria-current", "true");
+      a.append(make("b", "", f.name), make("span", "", n ? n + (n > 1 ? " recipes" : " recipe") : "Empty"));
+      return a;
+    }));
+    const q = $("search").value.trim().toLowerCase(), show = $("show").value;
+    const found = inFolder(open?.id).map(r => ({ ...r, stars: Ratings.get(r) }))
+      .filter(r => r.name.toLowerCase().includes(q))
+      .filter(r => ({ all: true, loved: r.stars >= 4, rated: r.stars > 0, new: !r.stars })[show])
+      .sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+    $("heading").textContent = open ? open.name : "Everything";
+    $("list").replaceChildren(...found.map(r => {
+      const li = make("li"), a = make("a"), left = make("span");
+      a.href = r.id + ".html";
+      const folder = hub.folders.find(f => r.id.startsWith(f.id + "/"));
+      left.append(make("b", "", r.name), make("span", "meta", [folder?.name, r.time].filter(Boolean).join(" · ")));
+      const s = make("span", r.stars ? "score" : "meta", r.stars ? Ratings.text(r.stars) : "Not rated");
+      if (r.stars) { s.setAttribute("role", "img"); s.ariaLabel = r.stars + " out of 5 stars"; }
+      a.append(left, s); li.append(a);
+      return li;
+    }));
+    $("empty").textContent = found.length ? "" : q || show !== "all" ? "No recipes match." : "No recipes in this folder yet.";
+    const mine = Ratings.all();
+    $("share").hidden = !hub.recipes.some(r => r.id in mine && mine[r.id] !== (r.rating || 0));
+  }
+
+  $("copy").onclick = async () => {
+    const mine = Ratings.all();
+    const text = "Save these recipe ratings to our recipe site:\n" + hub.recipes.filter(r => r.id in mine).map(r => `${r.name}: ${mine[r.id] || "no rating"}${mine[r.id] ? " out of 5" : ""}`).join("\n");
+    try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste them to Claude."; }
+    catch { $("copied").textContent = text; }
+  };
+  $("search").oninput = $("show").onchange = draw;
+  addEventListener("hashchange", draw);
+  addEventListener("pageshow", draw);
+  loadHub("recipes.json").then(h => { hub = h; draw(); }).catch(() => { $("empty").textContent = "The recipe list did not load. Refresh to try again."; });
+}
+</script>
+</body>
+</html>
