@@ -27,6 +27,6 @@
     const recipe = h.recipes.find(x => x.id === id);
     if (!recipe) return;
     rate(recipe);
-    if (recipe.photo) $("h1").before(photo("../" + recipe.photo, r.name));
+    if (recipe.photo) $("h1").before(photo("../" + recipe.photo, r.name, recipe.stock));
   }).catch(() => {});
 }

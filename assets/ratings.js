@@ -32,8 +32,15 @@ function starRow(row, note) {
   return r => { recipe = r; draw(); };
 }
 // Our own photos: put the file in photos/ and add "photo": "photos/name.jpg" to the recipe in recipes.json.
-function photo(src, name) {
-  const img = document.createElement("img");
-  img.className = "photo"; img.src = src; img.alt = "Our " + name;
-  return img;
+// A placeholder also has "stock": "Pexels" (where it came from), which labels it as a stock photo.
+function photo(src, name, stock) {
+  const box = document.createElement("figure"), img = document.createElement("img");
+  box.className = "photo"; img.src = src; img.alt = (stock ? "Stock photo of " : "Our ") + name;
+  box.append(img);
+  if (stock) {
+    const label = document.createElement("figcaption");
+    label.className = "note"; label.textContent = `Stock photo from ${stock}, until we make our own.`;
+    box.append(label);
+  }
+  return box;
 }

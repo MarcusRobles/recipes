@@ -34,4 +34,6 @@ article li{padding:.5rem 0;border-bottom:1px solid var(--line)}
 article ol li::marker{font-weight:700}
 .stars{display:flex;margin-left:-.5rem}
 .stars button{width:52px;height:52px;border:0;background:none;font-size:2rem;line-height:1;color:var(--star);cursor:pointer}
-.photo{display:block;width:100%;max-height:26rem;object-fit:cover;border-radius:12px;margin:0 0 1.25rem}
+.photo{margin:0 0 1.25rem}
+.photo img{display:block;width:100%;max-height:26rem;object-fit:cover;border-radius:12px}
+.photo figcaption{margin-top:.4rem}

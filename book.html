@@ -38,7 +38,7 @@
       if (!r) return;
       document.title = r.name;
       rate(r);
-      if (r.photo) $("name").before(photo(r.photo, r.name));
+      if (r.photo) $("name").before(photo(r.photo, r.name, r.stock));
     };
     show();
     addEventListener("hashchange", show);

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Add our own photo to a recipe: python3 tools/add_photo.py PHOTO "Recipe Name"
 
+For a licensed stock placeholder, add its source: ... PHOTO "Recipe Name" Pexels
+
 Needs: pip install pillow pillow-heif
 Turns the photo upright, shrinks it, removes location and camera details, and
 saves photos/NAME.jpg plus a small copy for the list. Then it links the photo in
@@ -15,7 +17,7 @@ SITE = "https://marcusrobles.github.io/recipes/"
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def main(source, wanted):
+def main(source, wanted, stock=None):
     register_heif_opener()
     plain = lambda s: s.casefold().replace("’", "'").strip()
     hub_file = ROOT / "recipes.json"
@@ -41,8 +43,9 @@ def main(source, wanted):
 
     lines = text.split("\n")
     n = next(i for i, l in enumerate(lines) if f'"id": "{rid}"' in l)
-    if '"photo"' not in lines[n]:
-        lines[n] = lines[n].replace('"rating":', f'"photo": "{photo}", "rating":')
+    line = re.sub(r'"(photo|stock)": "[^"]*", ', "", lines[n])
+    label = f'"stock": {json.dumps(stock)}, ' if stock else ""  # our own photo clears the label
+    lines[n] = line.replace('"rating":', f'"photo": "{photo}", {label}"rating":')
     new = "\n".join(lines)
     assert next(r for r in json.loads(new)["recipes"] if r["id"] == rid)["photo"] == photo
     hub_file.write_text(new)
@@ -59,6 +62,6 @@ def main(source, wanted):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     main(*sys.argv[1:])
