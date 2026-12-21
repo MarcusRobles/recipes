@@ -7,6 +7,6 @@ A recipe site made to work with Safari's cooking view on Apple HomeView.
 
 To add a recipe, copy an existing recipe page into the right folder, change the title, the recipe data and `data-id`, then add a line for it to `recipes.json`.
 
-Recipes in `cookbooks` are names only, with the book they come from. They open in `book.html`, which has the rating and our own photo.
+Recipes in `cookbooks` start as names only, with the book they come from. They open in `book.html`, which has the rating and our own photo. Once a cookbook recipe has its own page in `cookbooks/`, add `"page": true` to it in `recipes.json` so the list opens that page.
 
 To add our photo, put it in `photos/` and add `"photo": "photos/name.jpg"` to that recipe in `recipes.json`.
