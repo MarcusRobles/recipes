@@ -44,15 +44,15 @@
     }));
     const q = $("search").value.trim().toLowerCase(), show = $("show").value;
     const found = inFolder(open?.id).map(r => ({ ...r, stars: Ratings.get(r) }))
-      .filter(r => r.name.toLowerCase().includes(q))
+      .filter(r => (r.name + " " + (r.book || "")).toLowerCase().replaceAll("’", "'").includes(q.replaceAll("’", "'")))
       .filter(r => ({ all: true, loved: r.stars >= 4, rated: r.stars > 0, new: !r.stars })[show])
-      .sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+      .sort((a, b) => b.stars - a.stars || !!a.book - !!b.book || a.name.localeCompare(b.name));
     $("heading").textContent = open ? open.name : "Everything";
     $("list").replaceChildren(...found.map(r => {
       const li = make("li"), a = make("a"), left = make("span");
-      a.href = r.id + ".html";
+      a.href = r.book ? "book.html#" + r.id.split("/")[1] : r.id + ".html";
       const folder = hub.folders.find(f => r.id.startsWith(f.id + "/"));
-      left.append(make("b", "", r.name), make("span", "meta", [folder?.name, r.time].filter(Boolean).join(" · ")));
+      left.append(make("b", "", r.name), make("span", "meta", [r.book || folder?.name, r.time].filter(Boolean).join(" · ")));
       const s = make("span", r.stars ? "score" : "meta", r.stars ? Ratings.text(r.stars) : "Not rated");
       if (r.stars) { s.setAttribute("role", "img"); s.ariaLabel = r.stars + " out of 5 stars"; }
       a.append(left, s); li.append(a);

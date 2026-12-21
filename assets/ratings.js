@@ -10,3 +10,30 @@ const Ratings = {
   text(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
 };
 const loadHub = path => fetch(path, { cache: "no-cache" }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+
+// Fills a row with five star buttons. Call the returned function with a recipe to show its rating.
+function starRow(row, note) {
+  let recipe;
+  const draw = () => {
+    const n = Ratings.get(recipe);
+    [...row.children].forEach((b, i) => { b.textContent = i < n ? "★" : "☆"; b.setAttribute("aria-pressed", i + 1 === n); });
+  };
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.ariaLabel = i + (i > 1 ? " stars" : " star");
+    b.onclick = () => {
+      const n = Ratings.get(recipe) === i ? 0 : i; // tap the same star again to clear
+      const ok = Ratings.set(recipe.id, n);
+      draw();
+      note.textContent = !ok ? "This browser would not save the rating." : n ? "Saved on this device." : "Rating cleared on this device.";
+    };
+    row.append(b);
+  }
+  return r => { recipe = r; draw(); };
+}
+// Our own photos: put the file in photos/ and add "photo": "photos/name.jpg" to the recipe in recipes.json.
+function photo(src, name) {
+  const img = document.createElement("img");
+  img.className = "photo"; img.src = src; img.alt = "Our " + name;
+  return img;
+}

@@ -21,22 +21,12 @@
   fill($("article ul"), r.recipeIngredient);
   fill($("article ol"), r.recipeInstructions.map(s => s.text));
 
-  let recipe = { id, rating: 0 };
-  const draw = () => {
-    const n = Ratings.get(recipe);
-    [...$(".stars").children].forEach((b, i) => { b.textContent = i < n ? "★" : "☆"; b.setAttribute("aria-pressed", i + 1 === n); });
-  };
-  for (let i = 1; i <= 5; i++) {
-    const b = document.createElement("button");
-    b.type = "button"; b.ariaLabel = i + (i > 1 ? " stars" : " star");
-    b.onclick = () => {
-      const n = Ratings.get(recipe) === i ? 0 : i; // tap the same star again to clear
-      const ok = Ratings.set(id, n);
-      draw();
-      $(".note").textContent = !ok ? "This browser would not save the rating." : n ? "Saved on this device." : "Rating cleared on this device.";
-    };
-    $(".stars").append(b);
-  }
-  draw();
-  loadHub("../recipes.json").then(h => { recipe = h.recipes.find(x => x.id === id) || recipe; draw(); }).catch(() => {});
+  const rate = starRow($(".stars"), $(".note"));
+  rate({ id, rating: 0 });
+  loadHub("../recipes.json").then(h => {
+    const recipe = h.recipes.find(x => x.id === id);
+    if (!recipe) return;
+    rate(recipe);
+    if (recipe.photo) $("h1").before(photo("../" + recipe.photo, r.name));
+  }).catch(() => {});
 }
