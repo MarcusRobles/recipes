@@ -15,6 +15,7 @@
     {"id": "christmas/glazed-gingerbread-stamped-cookies", "name": "Glazed Gingerbread Stamped Cookies", "time": "About 3 hr", "rating": 0},
     {"id": "christmas/hot-chocolate-cookies", "name": "Hot Chocolate Cookies", "time": "About 1 hr", "photo": "photos/christmas-hot-chocolate-cookies.jpg", "rating": 5},
     {"id": "christmas/matcha-christmas-tree-cookies", "name": "Matcha Christmas Tree Cookies", "photo": "photos/christmas-matcha-christmas-tree-cookies.jpg", "rating": 5},
+    {"id": "christmas/red-velvet-crinkle-cookies", "name": "Red Velvet Crinkle Cookies", "time": "About 20 min", "rating": 0},
     {"id": "christmas/swirled-christmas-cookies", "name": "Swirled Christmas Cookies", "time": "About 2 hr 15 min", "photo": "photos/christmas-swirled-christmas-cookies.jpg", "stock": "drawing", "rating": 0},
     {"id": "cookbooks/advieh-snickerdoodles", "name": "Advieh Snickerdoodles", "book": "The New Cookie", "type": "cookies", "page": true, "time": "About 1 hr 20 min", "photo": "photos/cookbooks-advieh-snickerdoodles.jpg", "rating": 0},
     {"id": "cookbooks/almond-biscotti", "name": "Almond Biscotti", "book": "The New Cookie", "type": "cookies", "page": true, "time": "About 2 hr 15 min", "photo": "photos/cookbooks-almond-biscotti.jpg", "stock": "Pexels", "rating": 0},
